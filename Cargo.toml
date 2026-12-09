@@ -1,0 +1,22 @@
+[package]
+name = "waybar-network"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Waybar modules for network status (event-driven, over D-Bus) and network speed"
+license = "MIT"
+readme = "README.md"
+keywords = ["waybar", "networkmanager", "modemmanager", "dbus", "wayland"]
+categories = ["command-line-utilities"]
+publish = false
+
+[dependencies]
+serde_json = "1"
+zbus = "5.12"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
